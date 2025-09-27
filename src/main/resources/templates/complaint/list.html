@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Complaints</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <div class="brand">
+      <div class="brand-badge">CC</div>
+      <div>Campus Complaints</div>
+    </div>
+    <div>
+      <a th:href="@{/}">Home</a>
+      <a th:href="@{/complaints}">Complaints</a>
+      <a th:href="@{/complaints/new}">Submit</a>
+    </div>
+  </nav>
+
+<h2>Submitted Complaints</h2>
+
+<div style="margin-bottom:1rem;" class="actions">
+    <a class="btn btn-primary" th:href="@{/complaints/new}">Submit New</a>
+    <span class="muted" th:if="${#lists.isEmpty(items)}">No complaints yet.</span>
+    <span class="muted" th:if="${!#lists.isEmpty(items)}" th:text="'Total: ' + ${items.size()}"></span>
+</div>
+
+<table th:if="${!#lists.isEmpty(items)}">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Category</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="it : ${items}">
+            <td th:text="${it.name}"></td>
+            <td th:text="${it.department}"></td>
+            <td th:text="${it.category}"></td>
+            <td th:text="${it.description}"></td>
+        </tr>
+    </tbody>
+    
+</table>
+
+</div>
+</body>
+</html>
+
+

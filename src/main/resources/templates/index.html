@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus Complaints</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-badge">CC</div>
+        <div>Campus Complaints</div>
+      </div>
+      <div>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/complaints}">Complaints</a>
+        <a th:href="@{/complaints/new}">Submit</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="badge">Fast. Transparent. Accountable.</div>
+        <h1 class="title">Report campus issues with confidence</h1>
+        <p class="subtitle">Wi‑Fi downtime, maintenance, or mess feedback — submit your complaint in seconds and track it in one place.</p>
+        <div class="actions">
+          <a class="btn btn-primary" th:href="@{/complaints/new}">Submit a Complaint</a>
+          <a class="btn btn-ghost" th:href="@{/complaints}">View All Complaints</a>
+        </div>
+      </div>
+      <div class="illus"></div>
+    </section>
+
+    <section style="margin-top: 30px;">
+      <div class="grid-3">
+        <div class="card">
+          <h3>Simple Form</h3>
+          <p class="muted">Clean fields for name, department, category, and description.</p>
+        </div>
+        <div class="card">
+          <h3>Instant Listing</h3>
+          <p class="muted">See submitted complaints immediately in a structured table.</p>
+        </div>
+        <div class="card">
+          <h3>Built on Spring</h3>
+          <p class="muted">Spring Boot, MVC, DI; easy to extend with real persistence.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span> Campus Complaints. All rights reserved.
+    </footer>
+  </div>
+  
+</body>
+</html>
+
+

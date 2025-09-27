@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Complaint</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+    <style>
+        form { max-width: 520px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <div class="brand">
+      <div class="brand-badge">CC</div>
+      <div>Campus Complaints</div>
+    </div>
+    <div>
+      <a th:href="@{/}">Home</a>
+      <a th:href="@{/complaints}">Complaints</a>
+      <a th:href="@{/complaints/new}">Submit</a>
+    </div>
+  </nav>
+
+<h2>Submit Complaint</h2>
+
+<form th:action="@{/complaints}" th:object="${complaint}" method="post">
+    <label>Name</label>
+    <input type="text" th:field="*{name}" placeholder="Your name" />
+    <div class="row err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+    <label>Department</label>
+    <input type="text" th:field="*{department}" placeholder="e.g., CSE" />
+    <div class="row err" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></div>
+
+    <label>Category</label>
+    <select th:field="*{category}">
+        <option value="">-- Select --</option>
+        <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+    </select>
+    <div class="row err" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+
+    <label>Description</label>
+    <textarea th:field="*{description}" rows="4" placeholder="Describe the issue"></textarea>
+    <div class="row err" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+
+    <div style="margin-top:1rem;" class="actions">
+        <button class="btn btn-primary" type="submit">Submit</button>
+        <a class="btn btn-ghost" th:href="@{/complaints}">View Complaints</a>
+    </div>
+</form>
+
+</div>
+</body>
+</html>
+
+
